@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index 1 is included, p is excluded, and no x = 0 summand is inserted. If p divides f(x) at a listed index, its symbol contributes zero.",
+      "clause": "legendre-character-sum",
+      "conclusion": "The helper returns the sum of precisely the Legendre symbols of f(1) through f(p−1), as in the first sum of equation (2) and likewise for g.",
+      "definitions": "The natural interval Finset.Ico 1 p lists each such x once. Lean casts x to ℤ, evaluates f over ℤ, then applies the integer-valued Legendre symbol modulo p.",
+      "dependencies": "The frozen target imports Mathlib for Polynomial.eval, legendreSym, Finset.Ico and integer finite sums.",
+      "hypotheses": "The helper takes a primality instance for p. Its use in the proposition supplies that instance only for a prime p subject to p ≠ 2.",
+      "nonvacuity": "At p = 3 with f = X², both listed inputs 1 and 2 give nonzero squares, so the helper evaluates to 2.",
+      "quantifiers": "For each odd prime p and each integer polynomial f, the sum runs over every integer x with 1 ≤ x < p.",
+      "scope_and_credit": "Zhang introduces the Legendre notation at the end of p. 2 and gives both summation ranges in §1, p. 3, equation (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first odd prime p = 3 is included. The even prime p = 2 is excluded, and composite moduli and p = 0 or 1 fall outside primality.",
+      "clause": "all-odd-primes",
+      "conclusion": "For each qualifying p, the same pair must supply both the symbol disagreement and the equation with the common c.",
+      "definitions": "On natural numbers, p.Prime together with p ≠ 2 characterizes the odd primes. Fact p.Prime makes the same primality proof available to both helpers.",
+      "dependencies": "Nat.Prime and the Mathlib Fact instance supply the primality predicate and instance used at that prime.",
+      "hypotheses": "There is no congruence-class or size hypothesis beyond odd primality. Neither of the p ≡ 1 or p ≡ 3 modulo 4 cases of the motivating formulas restricts the target.",
+      "nonvacuity": "The prime quantifier admits p = 3 and p = 5, so it covers both odd residue classes modulo four.",
+      "quantifiers": "Every counted pair satisfies the two conditions for every odd prime p. Both c and the pair are fixed before this universal quantifier.",
+      "scope_and_credit": "The preceding corollary explicitly says “For any odd prime p”. Equation (2) leaves p implicit, and the frozen README documents its uniform odd-prime reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If c = 0 is used, each member still owes a disagreement witness at each odd prime. A finite family of distinct ordered pairs cannot witness Set.Infinite.",
+      "clause": "shared-integer-and-infinite-pairs",
+      "conclusion": "The proposition asserts an infinite set of admissible pairs sharing c, with the same individual polynomials used across all tested primes.",
+      "definitions": "Polynomial ℤ × Polynomial ℤ is the product of two integer-polynomial types. Set.Infinite counts distinct members under ordinary equality of these ordered pairs.",
+      "dependencies": "Mathlib Set.Infinite expresses infinitude of a set of elements of the product type, with integer arithmetic for the common constant.",
+      "hypotheses": "There is no degree bound, primitivity requirement or prescribed value of c. Integrality of c follows from its equality to an integer difference.",
+      "nonvacuity": "For each natural r the pair (X²,(X−2^r)²) has difference 1 at all odd primes. The second polynomial has linear coefficient −2·2^r, distinguishing different r.",
+      "quantifiers": "One integer c is chosen outside Set.Infinite. The resulting set consists of ordered pairs satisfying the subsequent condition at all odd primes.",
+      "scope_and_credit": "Zhang asks for “infinitely many pairs” and writes that c is fixed. TrureTuring’s infinitude theorem supplies the value 1 and an explicit family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disagreement between zero and one qualifies. At a prime where the functions agree throughout the interval, the pair fails this conjunct.",
+      "clause": "disagreement-on-the-summation-interval",
+      "conclusion": "The two symbol functions differ at some input for each odd prime, as the first conjunct of the frozen predicate requires.",
+      "definitions": "Inequality of symbol functions on the summation interval is realized by distinct integer symbol values at a common input in Finset.Ico 1 p.",
+      "dependencies": "The disagreement helper uses the same Mathlib legendreSym, polynomial evaluation and Finset.Ico as the sum helper.",
+      "hypotheses": "The same odd prime p is used for both evaluations. The witness must be in the original summation interval, and the Legendre symbol takes its usual zero value.",
+      "nonvacuity": "For p = 3 and (X²,(X−1)²), x = 1 is a witness because the first symbol equals 1 and the second equals 0.",
+      "quantifiers": "For each fixed admissible pair and each odd prime p there exists a witness x, which may depend on the pair and on p.",
+      "scope_and_credit": "Zhang’s parenthesis gives inequality with x unbound. The frozen README makes explicit the adopted function-inequality reading and its per-prime witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exchanging f and g changes the difference to −c. For the shifted-square family, including x = 0 would give equal full-residue sums p−1.",
+      "clause": "signed-fixed-difference",
+      "conclusion": "The equation is S_p(f) minus S_p(g) equal to c, carrying the sign and the order of equation (2) into a positive existential proposition.",
+      "definitions": "The first projection supplies f to the first sum and the second projection supplies g to the subtracted sum. Both operands and c lie in ℤ.",
+      "dependencies": "The equation uses the frozen characterSum helper twice and Mathlib integer subtraction and equality.",
+      "hypotheses": "Each prime is odd and each sum uses 1 ≤ x < p. The fixed proposition conjoins this equation with the per-prime disagreement condition.",
+      "nonvacuity": "At p = 3 for (X²,(X−1)²), the two sums are 2 and 1, yielding the signed difference 1.",
+      "quantifiers": "For each pair in the infinite set and every odd prime p, the signed difference equals the one integer already chosen outside the set.",
+      "scope_and_credit": "Zhang’s equation (2) is the source of the signed equation. The restriction c ∈ {0,2} is the separate Problem (D).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3105df0a0460660ed58716287513015ce78f706c027d62b1365d39c43b505a5a",
+  "repository": "lean4human/L4H-20261209-085052-F10F-ZhangProblemBUniformLegendreSumDifference",
+  "reviewer_operation": "site-review-1qpMpDn0jXk6HLAgBH04xLtnhtyKLP7eNOur2j4Ct9k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Zhang’s §1, p. 3 Problem (B) asks whether infinitely many pairs of integer-coefficient polynomials with different Legendre-symbol functions can have the fixed difference in equation (2). It shows both sums over x = 1 through p−1 and subtracts the g sum from the f sum. The symbol is introduced on p. 2. The preceding corollary supplies the odd-prime context, and the frozen README records the readings of the implicit p and x binders explicitly. The frozen Lean statement retains one common integer, an infinite set of ordered pairs, the odd-prime binder for each member, and the two conjuncts at each prime. Zhang’s corollary supplies a motivating pair, and TrureTuring’s infinitude result supplies the general existence proof. Problems (A), (C) and (D) and the conjecture in §2 request separate results.",
+  "source_digest": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f",
+  "target_id": "proposition"
+}
