@@ -24,6 +24,30 @@
           "value": "本题问无穷多个整数系数多项式对能否在所有奇素数下共享一个精确的字符和差。它考察在非零剩余类上求和对跨素数恒等式的影响。"
         }
       },
+      "review": {
+        "boundary_cases": "The predicate includes p = 3, excludes p = 2, and sums over 1 through p−1. The Legendre symbol vanishes when a polynomial vanishes modulo p, so a zero against a nonzero value may witness disagreement.",
+        "correspondence": {
+          "conclusion": "There exists a common integer c for which the set of ordered polynomial pairs satisfying both conditions at every odd prime is infinite.",
+          "correspondence": "Polynomial ℤ and its product encode the polynomials and ordered pairs. Finset.Ico 1 p enumerates 1 through p−1 and each natural representative is cast to ℤ for evaluation. The existential binder on c scopes over Set.Infinite, and each member has the universally quantified conjunction.",
+          "definitions": "The Legendre symbol χ_p takes values in ℤ and vanishes on multiples of p. S_p(f) sums χ_p(f(x)) over the integers from 1 through p−1. The two symbol functions are different when there is a point in that interval with different values.",
+          "hypotheses": "The coefficients of f and g are integral. For every counted ordered pair and every prime p distinct from 2, the disagreement and fixed-difference conditions both apply. The same integer c is used throughout.",
+          "reviewer": "site-review-1qpMpDn0jXk6HLAgBH04xLtnhtyKLP7eNOur2j4Ct9k",
+          "scope": "The frozen README specifies the uniform odd-prime and per-prime function-inequality readings of the implicit binders in equation (2). Problem (A) asks for a direct proof of equation (1), (C) asks for common properties, and (D) asks about the permitted values of c.",
+          "source_statement": "Wenpeng Zhang, Some interesting number theory problems, arXiv:2506.17235v1, §1, Problem (B), equation (2), printed and PDF p. 3. Page 2 introduces the symbol, and the corollary on p. 3 gives the odd-prime context."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and uses Polynomial ℤ, legendreSym, Finset.Ico and Set.Infinite. The separate solution imports the fixed TrureTuring infinitude result and unfolds the corresponding helpers.",
+        "domains": "The coefficient ring, Legendre-symbol values, finite sums and common difference are integral. Prime indices and finite interval indices are natural numbers, and arguments to polynomial evaluation are their integer casts.",
+        "evidence": {
+          "audit_sha256": "a3b54cc6c42868a53bbc30759c62071b190d2e90aaa823fd9a302cc28d74f1d9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3105df0a0460660ed58716287513015ce78f706c027d62b1365d39c43b505a5a"
+        },
+        "nonvacuity": "For p = 3, the pair (X²,(X−1)²) has symbols (1,1) and (0,1) on inputs 1 and 2. This gives both disagreement and signed difference 1. The nonzero shift 2^r gives the same behavior at its representative for each odd p, and the linear coefficients distinguish the pairs as r varies.",
+        "preparer": "site-publication-3a975dad7412f8b73ce49c6630a616ca928e3791",
+        "reviewer": "site-review-1qpMpDn0jXk6HLAgBH04xLtnhtyKLP7eNOur2j4Ct9k",
+        "source_sha256": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f",
+        "target_digest": "11de686dce116ebe6e6754a8619a83e03fc3c236f686abc4a1a28a38eb6c8de6"
+      },
       "source": {
         "authors": [
           "Wenpeng Zhang"
@@ -34,7 +58,7 @@
         "revision": "3a975dad7412f8b73ce49c6630a616ca928e3791",
         "sha256": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11de686dce116ebe6e6754a8619a83e03fc3c236f686abc4a1a28a38eb6c8de6"
     }
   }

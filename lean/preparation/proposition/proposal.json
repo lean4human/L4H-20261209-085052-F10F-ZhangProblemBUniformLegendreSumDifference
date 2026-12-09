@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an odd prime $p$, write $\\chi_p(a)=\\left(\\frac{a}{p}\\right)$ for the Legendre symbol and set\n$$\nS_p(f)=\\sum_{x=1}^{p-1}\\chi_p(f(x)),\\qquad f\\in\\mathbb Z[X].\n$$",
+      "id": "legendre-character-sum",
+      "lean_fragment": "def ZhangQuestionB.characterSum (p : ℕ) [Fact p.Prime] (f : Polynomial ℤ) : ℤ :=\n  ∑ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (2) is read with the odd-prime quantifier of the preceding corollary.",
+      "id": "all-odd-primes",
+      "lean_fragment": "∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n      haveI : Fact p.Prime := ⟨hp⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same $c$ is used for the whole infinite set and for every odd prime.",
+      "id": "shared-integer-and-infinite-pairs",
+      "lean_fragment": "∃ c : ℤ, Set.Infinite {fg : Polynomial ℤ × Polynomial ℤ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. There exists an integer $x$ with $1\\le x\\le p-1$ such that $\\chi_p(f(x))\\ne\\chi_p(g(x))$.",
+      "id": "disagreement-on-the-summation-interval",
+      "lean_fragment": "∃ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ)) ≠ legendreSym p (g.eval (x : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $S_p(f)-S_p(g)=c$.",
+      "id": "signed-fixed-difference",
+      "lean_fragment": "ZhangQuestionB.characterSum p fg.1 - ZhangQuestionB.characterSum p fg.2 = c}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a975dad7412f8b73ce49c6630a616ca928e3791",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes one integer before taking the infinite set, binds every odd prime for each pair, and states symbol disagreement on the summation interval explicitly. The sum and the signed difference use exact integer arithmetic.",
+      "credit": "Wenpeng Zhang posed Problem (B) in the 2025 preprint arXiv:2506.17235v1, §1, p. 3. TrureTuring’s ZhangCharacterSumDifferenceInfinitude.result gives the complete infinite family with common difference one.",
+      "motivation": "The question asks for infinitely many pairs of integer polynomials whose Legendre sums over the nonzero residues have the same exact difference at every odd prime. Zhang’s preceding corollary exhibits a constant difference for a particular pair.",
+      "statement": "For an odd prime $p$, write $\\chi_p(a)=\\left(\\frac{a}{p}\\right)$ for the Legendre symbol and set\n$$\nS_p(f)=\\sum_{x=1}^{p-1}\\chi_p(f(x)),\\qquad f\\in\\mathbb Z[X].\n$$\n\nIs there a single integer $c$ such that infinitely many ordered pairs $(f,g)\\in\\mathbb Z[X]\\times\\mathbb Z[X]$ satisfy both of the following conditions for every odd prime $p$?\n\n1. There exists an integer $x$ with $1\\le x\\le p-1$ such that $\\chi_p(f(x))\\ne\\chi_p(g(x))$.\n2. $S_p(f)-S_p(g)=c$.",
+      "title": "Wenpeng Zhang’s Problem (B) on infinitely many polynomial pairs with a fixed Legendre character-sum difference"
+    },
+    "zh": {
+      "contribution": "Lean 目标先选定同一个整数，再要求相应的有序对集合无限。对每个奇素数，两项和均在从 1 到 p−1 的整数上计算，并要求区间内存在符号不等的见证。",
+      "credit": "张文鹏在 2025 年预印本 arXiv:2506.17235v1 第 1 节第 3 页提出问题 (B)。TrureTuring 的 ZhangCharacterSumDifferenceInfinitude.result 给出共享差值 1 的无穷族。",
+      "motivation": "张文鹏先给出一对多项式在奇素数下的恒差公式，再问是否有无穷多对整数系数多项式在所有奇素数下共享同一个勒让德字符和差值。",
+      "statement": "对奇素数 $p$，记 $\\chi_p(a)=\\left(\\frac{a}{p}\\right)$ 为勒让德符号，并定义\n$$\nS_p(f)=\\sum_{x=1}^{p-1}\\chi_p(f(x)),\\qquad f\\in\\mathbb Z[X].\n$$\n\n是否存在一个整数 $c$，使得无穷多个有序对 $(f,g)\\in\\mathbb Z[X]\\times\\mathbb Z[X]$ 对每个奇素数 $p$ 同时满足下列两个条件？\n\n1. 存在整数 $x$ 满足 $1\\le x\\le p-1$，且 $\\chi_p(f(x))\\ne\\chi_p(g(x))$。\n2. $S_p(f)-S_p(g)=c$。",
+      "title": "张文鹏问题 (B)：共享固定勒让德字符和差的无穷多组多项式对"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085052-F10F-ZhangProblemBUniformLegendreSumDifference",
+  "review_scope": {
+    "boundary_cases": "The predicate includes p = 3, excludes p = 2, and sums over 1 through p−1. The Legendre symbol vanishes when a polynomial vanishes modulo p, so a zero against a nonzero value may witness disagreement.",
+    "correspondence": {
+      "conclusion": "There exists a common integer c for which the set of ordered polynomial pairs satisfying both conditions at every odd prime is infinite.",
+      "correspondence": "Polynomial ℤ and its product encode the polynomials and ordered pairs. Finset.Ico 1 p enumerates 1 through p−1 and each natural representative is cast to ℤ for evaluation. The existential binder on c scopes over Set.Infinite, and each member has the universally quantified conjunction.",
+      "definitions": "The Legendre symbol χ_p takes values in ℤ and vanishes on multiples of p. S_p(f) sums χ_p(f(x)) over the integers from 1 through p−1. The two symbol functions are different when there is a point in that interval with different values.",
+      "hypotheses": "The coefficients of f and g are integral. For every counted ordered pair and every prime p distinct from 2, the disagreement and fixed-difference conditions both apply. The same integer c is used throughout.",
+      "reviewer": "site-review-1qpMpDn0jXk6HLAgBH04xLtnhtyKLP7eNOur2j4Ct9k",
+      "scope": "The frozen README specifies the uniform odd-prime and per-prime function-inequality readings of the implicit binders in equation (2). Problem (A) asks for a direct proof of equation (1), (C) asks for common properties, and (D) asks about the permitted values of c.",
+      "source_statement": "Wenpeng Zhang, Some interesting number theory problems, arXiv:2506.17235v1, §1, Problem (B), equation (2), printed and PDF p. 3. Page 2 introduces the symbol, and the corollary on p. 3 gives the odd-prime context."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and uses Polynomial ℤ, legendreSym, Finset.Ico and Set.Infinite. The separate solution imports the fixed TrureTuring infinitude result and unfolds the corresponding helpers.",
+    "domains": "The coefficient ring, Legendre-symbol values, finite sums and common difference are integral. Prime indices and finite interval indices are natural numbers, and arguments to polynomial evaluation are their integer casts.",
+    "nonvacuity": "For p = 3, the pair (X²,(X−1)²) has symbols (1,1) and (0,1) on inputs 1 and 2. This gives both disagreement and signed difference 1. The nonzero shift 2^r gives the same behavior at its representative for each odd p, and the linear coefficients distinguish the pairs as r varies.",
+    "preparer": "site-publication-3a975dad7412f8b73ce49c6630a616ca928e3791",
+    "reviewer": "site-review-1qpMpDn0jXk6HLAgBH04xLtnhtyKLP7eNOur2j4Ct9k",
+    "source_sha256": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f",
+    "target_digest": "11de686dce116ebe6e6754a8619a83e03fc3c236f686abc4a1a28a38eb6c8de6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wenpeng Zhang"
+    ],
+    "locator": "§1, Problem (B), equation (2), printed and PDF p. 3. The preceding corollary, equation (1), states “For any odd prime p”. The Legendre symbol is introduced at the end of p. 2.",
+    "path": "README.md",
+    "prior_credit": "Wenpeng Zhang posed Problem (B) in the 2025 preprint. The preceding corollary supplies the motivating identity (1) for a particular pair. TrureTuring’s pinned ZhangCharacterSumDifferenceInfinitude.result gives the infinite family for c = 1, using the pairs (X², (X − 2ʳ)²) for natural r.",
+    "revision": "3a975dad7412f8b73ce49c6630a616ca928e3791",
+    "sha256": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f"
+  },
+  "source_digest": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f",
+  "sources": {
+    "README.md": {
+      "sha256": "6a7611fcede37911ceaea5bc1b07a6f7372a3a936a2c223e89e902ce89585a2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The Legendre character sum in Zhang's equation (2), over the nonzero residues. -/\ndef ZhangQuestionB.characterSum (p : ℕ) [Fact p.Prime] (f : Polynomial ℤ) : ℤ :=\n  ∑ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ))\n\n/-- The two Legendre-symbol functions differ somewhere on the summation interval. -/\ndef ZhangQuestionB.fundamentallyDifferent (p : ℕ) [Fact p.Prime]\n    (f g : Polynomial ℤ) : Prop :=\n  ∃ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ)) ≠ legendreSym p (g.eval (x : ℤ))\n\n/-- Zhang's Problem (B), arXiv:2506.17235v1, §1, p. 3, equation (2). -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℤ, Set.Infinite {fg : Polynomial ℤ × Polynomial ℤ |\n    ∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n      haveI : Fact p.Prime := ⟨hp⟩\n      ZhangQuestionB.fundamentallyDifferent p fg.1 fg.2 ∧\n        ZhangQuestionB.characterSum p fg.1 - ZhangQuestionB.characterSum p fg.2 = c}\n",
+    "state": "preparing",
+    "target_digest": "11de686dce116ebe6e6754a8619a83e03fc3c236f686abc4a1a28a38eb6c8de6"
+  },
+  "target_id": "proposition"
+}
